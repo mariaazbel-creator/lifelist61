@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life List — Vocabulary 6 · Maria Azbel | English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-dark: #1a1714; --bg-warm: #2a2420; --bg-card: #332d27;
+            --text-cream: #f0e6d8; --text-muted: #b8a99a; --text-light: #d4c8b8;
+            --accent-wine: #8b3a4a; --accent-wine-hover: #a34858; --accent-wine-soft: rgba(139,58,74,0.15);
+            --accent-gold: #c4a265; --accent-gold-soft: rgba(196,162,101,0.12);
+            --accent-olive: #6b7c54; --accent-olive-soft: rgba(107,124,84,0.15);
+            --border: #4a403a; --border-light: rgba(74,64,58,0.4);
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            --success: #5a9a6b; --success-soft: rgba(90,154,107,0.15);
+            --error: #c45a5a; --error-soft: rgba(196,90,90,0.15);
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); background: var(--bg-dark); color: var(--text-cream); line-height: 1.7; -webkit-font-smoothing: antialiased; font-size: 16px; }
+        button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+
+        /* HEADER */
+        .page-header { padding: 20px 24px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto; }
+        .logo { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--text-cream); text-decoration: none; }
+        .logo span { color: var(--accent-gold); }
+        .lesson-badge { font-size: 0.75rem; color: var(--accent-gold); background: var(--accent-gold-soft); padding: 4px 12px; border-radius: 12px; font-weight: 500; letter-spacing: 0.03em; }
+        .btn-print { padding: 6px 14px; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; color: var(--text-muted); background: transparent; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+        .btn-print:hover { border-color: var(--accent-gold); color: var(--text-cream); }
+
+        /* HERO */
+        .lesson-hero { max-width: 900px; margin: 0 auto; padding: 48px 24px 32px; }
+        .lesson-tag { display: inline-block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 12px; }
+        .lesson-title { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+        .lesson-title em { color: var(--accent-gold); font-style: italic; }
+        .lesson-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; max-width: 620px; }
+        .lesson-timestamp { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; padding: 12px 20px; background: var(--bg-warm); border: 1px solid var(--border); border-radius: 8px; }
+        .timestamp-value { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.03em; line-height: 1; }
+
+        /* TABS */
+        .tabs-nav { max-width: 900px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border-light); -webkit-overflow-scrolling: touch; }
+        .tabs-nav::-webkit-scrollbar { display: none; }
+        .tab-btn { padding: 11px 16px; font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500; color: var(--text-muted); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: color 0.2s, border-color 0.2s; margin-bottom: -1px; flex-shrink: 0; }
+        .tab-btn:hover { color: var(--text-cream); }
+        .tab-btn.active { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
+
+        /* CONTENT */
+        .lesson-content { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+        .tab-panel { display: none; padding-top: 40px; }
+        .tab-panel.active { display: block; }
+
+        /* EXERCISE */
+        .exercise { margin-bottom: 40px; }
+        .exercise-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .exercise-number { width: 32px; height: 32px; background: var(--accent-wine); color: var(--text-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 600; flex-shrink: 0; }
+        .exercise-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; }
+        .exercise-instruction { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; padding-left: 44px; line-height: 1.6; }
+        .exercise-instruction em { color: var(--accent-gold); }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+
+        /* VOCAB CARDS */
+        .vocab-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .vocab-card { padding: 20px 24px; transition: border-color 0.3s; }
+        .vocab-card:hover { border-color: var(--accent-gold); }
+        .vocab-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+        .vocab-word { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--text-cream); }
+        .speak-btn { width: 32px; height: 32px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; transition: border-color 0.2s; flex-shrink: 0; user-select: none; }
+        .speak-btn:hover { border-color: var(--accent-gold); }
+        .speak-btn.playing { border-color: var(--accent-wine); animation: pulse 0.6s ease-in-out infinite alternate; }
+        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
+        .vocab-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .vocab-transcription { font-size: 0.82rem; color: var(--accent-gold); font-style: italic; }
+        .vocab-pos { font-size: 0.7rem; color: var(--text-muted); }
+        .vocab-translation { font-size: 0.88rem; color: var(--text-light); margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); }
+        .vocab-example { font-size: 0.84rem; color: var(--text-muted); font-style: italic; line-height: 1.6; }
+        .vocab-example b { color: var(--accent-gold); font-weight: 600; font-style: normal; }
+
+        /* MATCH */
+        .match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .match-column-title { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+        .match-item { padding: 12px 16px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; }
+        .match-item:hover { border-color: var(--accent-gold); }
+        .match-item.selected { border-color: var(--accent-gold); background: var(--accent-gold-soft); }
+        .match-item.correct { border-color: var(--success); background: var(--success-soft); pointer-events: none; }
+        .match-item.wrong { border-color: var(--error); background: var(--error-soft); }
+        .match-label { width: 24px; height: 24px; background: var(--bg-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; color: var(--accent-gold); flex-shrink: 0; }
+        .match-text { color: var(--text-light); }
+
+        /* OPEN QUESTIONS — matches lifelist11 exactly */
+        .open-q-item { padding: 24px; }
+        .open-q-num { font-size: 0.7rem; font-weight: 600; color: var(--accent-wine); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+        .open-q-text { font-size: 0.95rem; color: var(--text-cream); margin-bottom: 16px; line-height: 1.6; }
+        .open-q-textarea { width: 100%; min-height: 70px; padding: 12px 16px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: var(--text-cream); font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.7; resize: vertical; outline: none; transition: border-color 0.3s; }
+        .open-q-textarea:focus { border-color: var(--accent-gold); }
+        .open-q-textarea::placeholder { color: var(--border); }
+        .open-q-nav { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+        .q-dots { display: flex; gap: 5px; margin-bottom: 16px; }
+        .q-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); transition: background 0.3s; }
+        .q-dot.done { background: var(--success); }
+        .q-dot.current { background: var(--accent-wine); }
+
+        /* FILL IN THE BLANKS */
+        .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; padding: 16px 20px; background: var(--bg-warm); border-radius: 8px; border: 1px solid var(--border-light); }
+        .word-chip { padding: 6px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; font-size: 0.85rem; color: var(--text-light); cursor: pointer; transition: all 0.2s; user-select: none; }
+        .word-chip:hover { border-color: var(--accent-gold); color: var(--text-cream); }
+        .word-chip.selected-chip { border-color: var(--accent-gold); background: var(--accent-gold-soft); color: var(--text-cream); }
+        .word-chip.used { opacity: 0.3; pointer-events: none; }
+        .fill-sentences-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .fill-sentence-row { padding: 12px 20px; font-size: 0.9rem; color: var(--text-light); line-height: 2; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+        .fill-sentence-row:last-child { border-bottom: none; }
+        .sent-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-right: 6px; flex-shrink: 0; }
+        .fill-blank { display: inline-flex; align-items: center; justify-content: center; min-width: 130px; padding: 3px 12px; border-bottom: 2px dashed var(--accent-gold); color: var(--accent-gold); font-weight: 500; cursor: pointer; transition: all 0.2s; margin: 0 4px; border-radius: 4px 4px 0 0; }
+        .fill-blank:empty::after { content: '________'; color: var(--border); }
+        .fill-blank.filled { border-bottom-style: solid; background: var(--accent-gold-soft); }
+        .fill-blank.correct-blank { border-bottom-color: var(--success); background: var(--success-soft); color: var(--success); }
+        .fill-blank.wrong-blank { border-bottom-color: var(--error); background: var(--error-soft); color: var(--error); }
+
+        /* PREPOSITIONS */
+        .prep-list { display: flex; flex-direction: column; }
+        .prep-row { padding: 12px 20px; border-bottom: 1px solid var(--border-light); font-size: 0.9rem; color: var(--text-light); line-height: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+        .prep-row:last-child { border-bottom: none; }
+        .prep-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-right: 6px; flex-shrink: 0; min-width: 20px; }
+        .prep-blank { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; padding: 2px 0; border-bottom: 2px dashed var(--accent-gold); margin: 0 3px; }
+        .prep-blank input { background: transparent; border: none; outline: none; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 500; color: var(--accent-gold); text-align: center; width: 64px; padding: 0 6px; }
+        .prep-blank input::placeholder { color: var(--border); }
+        .prep-blank.correct-p { border-bottom-style: solid; border-bottom-color: var(--success); }
+        .prep-blank.correct-p input { color: var(--success); }
+        .prep-blank.wrong-p { border-bottom-style: solid; border-bottom-color: var(--error); }
+        .prep-blank.wrong-p input { color: var(--error); }
+
+        /* MATCH HALVES */
+        .halves-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* COMPLETE SENTENCES */
+        .complete-list { display: flex; flex-direction: column; }
+        .complete-row { padding: 14px 20px; border-bottom: 1px solid var(--border-light); }
+        .complete-row:last-child { border-bottom: none; }
+        .complete-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-bottom: 4px; }
+        .complete-prompt { font-size: 0.88rem; color: var(--text-light); margin-bottom: 8px; line-height: 1.55; }
+        .complete-prompt b { color: var(--accent-gold); font-weight: 600; }
+        .open-q-textarea.sm { min-height: 55px; }
+
+        /* DO YOU REMEMBER */
+        .remember-match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* FLIP CARDS */
+        .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+        @media (min-width: 600px) { .flip-grid { grid-template-columns: repeat(5, 1fr); } }
+        .flip-hint { font-size: 0.68rem; color: var(--text-muted); text-align: center; margin-bottom: 16px; }
+        .flip-card { height: 100px; cursor: pointer; perspective: 800px; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back { position: absolute; inset: 0; border-radius: 8px; border: 1px solid var(--border); backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 12px; text-align: center; }
+        .flip-front { background: var(--bg-card); }
+        .flip-back { background: var(--bg-warm); transform: rotateY(180deg); }
+        .flip-front-word { font-family: var(--font-serif); font-size: 0.92rem; font-weight: 700; color: var(--text-cream); margin-bottom: 3px; line-height: 1.2; }
+        .flip-front-ipa { font-size: 0.68rem; color: var(--accent-gold); font-style: italic; }
+        .flip-back-ru { font-size: 0.76rem; color: var(--text-light); margin-bottom: 3px; }
+        .flip-back-ex { font-size: 0.66rem; color: var(--text-muted); font-style: italic; line-height: 1.35; }
+        .flip-back-ex b { color: var(--accent-gold); font-style: normal; }
+
+        /* PRINT ANSWERS */
+        .print-answers { display: none; }
+        .print-a-row { padding: 6px 0; border-bottom: 1px solid var(--border-light); break-inside: avoid; }
+        .print-a-q { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; line-height: 1.4; }
+        .print-a-q strong { color: var(--accent-gold); }
+        .print-a-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-right: 4px; }
+        .print-a-answer { font-size: 0.88rem; color: var(--text-cream); line-height: 1.5; font-style: italic; }
+        .print-a-line { border-bottom: 1px solid var(--border-light); height: 20px; margin-top: 2px; }
+
+        /* BUTTONS */
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 6px; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s; border: none; }
+        .btn-primary { background: var(--accent-wine); color: var(--text-cream); }
+        .btn-primary:hover { background: var(--accent-wine-hover); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+        .btn-outline:hover { border-color: var(--accent-gold); color: var(--text-cream); }
+        .btn-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+        .next-tab-wrap { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-light); display: flex; justify-content: flex-end; }
+        .btn-next-tab { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
+        .btn-next-tab:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+        /* REINFORCEMENT */
+        .reinforcement { display: none; margin-top: 20px; padding: 16px 20px; background: var(--accent-olive-soft); border: 1px solid var(--accent-olive); border-radius: 8px; font-size: 0.9rem; color: var(--accent-olive); text-align: center; }
+        .reinforcement.visible { display: block; animation: fadeIn 0.4s ease; }
+        .reinforcement.lazy { background: var(--accent-wine-soft); border-color: var(--accent-wine); color: var(--text-muted); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TRUE/FALSE */
+        .tf-list { display: flex; flex-direction: column; gap: 10px; }
+        .tf-item { padding: 16px 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+        .tf-statement { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; flex: 1; }
+        .tf-statement b { color: var(--accent-gold); font-weight: 600; }
+        .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+        .tf-btn { padding: 6px 16px; border-radius: 20px; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; cursor: pointer; border: 1px solid var(--border); background: var(--bg-dark); color: var(--text-muted); transition: all 0.2s; }
+        .tf-btn:hover { border-color: var(--accent-gold); }
+        .tf-btn.correct-tf { border-color: var(--success); background: var(--success-soft); color: var(--success); pointer-events: none; }
+        .tf-btn.wrong-tf { border-color: var(--error); background: var(--error-soft); color: var(--error); pointer-events: none; }
+
+        /* MULTIPLE CHOICE */
+        .mc-list { display: flex; flex-direction: column; gap: 14px; }
+        .mc-item { padding: 18px 20px; }
+        .mc-num { font-size: 0.7rem; color: var(--accent-wine); font-weight: 600; margin-bottom: 6px; }
+        .mc-question { font-size: 0.92rem; color: var(--text-cream); margin-bottom: 12px; line-height: 1.6; }
+        .mc-question b { color: var(--accent-gold); }
+        .mc-options { display: flex; flex-direction: column; gap: 8px; }
+        .mc-opt-btn { padding: 9px 16px; border-radius: 6px; font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer; border: 1px solid var(--border); background: var(--bg-dark); color: var(--text-light); transition: all 0.2s; text-align: left; }
+        .mc-opt-btn:hover:not(:disabled) { border-color: var(--accent-gold); }
+        .mc-opt-btn.correct-mc { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+        .mc-opt-btn.wrong-mc { border-color: var(--error); background: var(--error-soft); color: var(--error); }
+
+        /* END CARD */
+        .end-card { background: var(--bg-warm); border: 1px solid var(--border); border-radius: 8px; padding: 40px 32px; text-align: center; margin-top: 40px; }
+        .end-card-icon { font-size: 2.2rem; margin-bottom: 14px; }
+        .end-card-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--text-cream); line-height: 1.3; }
+
+        /* FOOTER */
+        .page-footer { max-width: 900px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--border-light); text-align: center; font-size: 0.78rem; color: var(--text-muted); }
+
+        /* RESPONSIVE */
+        @media (min-width: 600px) { .vocab-grid { grid-template-columns: 1fr 1fr; } .lesson-title { font-size: 2.6rem; } }
+        @media (max-width: 599px) {
+            .lesson-hero { padding: 28px 20px 20px; }
+            .lesson-title { font-size: 1.7rem; margin-bottom: 8px; }
+            .lesson-desc { display: none; }
+            .lesson-content { padding: 0 16px 60px; }
+            .match-container, .halves-container, .remember-match-container { grid-template-columns: 1fr; }
+            .tf-item { flex-direction: column; }
+        }
+
+        /* ══════════════════════════════════════
+           PRINT / PDF
+           ══════════════════════════════════════ */
+        @media print {
+            @page { size: A4; margin: 12mm 14mm 12mm 14mm; }
+            :root {
+                --bg-dark: #ffffff; --bg-warm: #f8f6f2; --bg-card: #ffffff;
+                --text-cream: #1a1714; --text-muted: #5a5248; --text-light: #3a3530;
+                --accent-wine: #7a2535; --accent-gold: #8a6820;
+                --accent-olive: #4a5a38;
+                --border: #ccc8c0; --border-light: #ddd8d0;
+                --success: #2e6e42; --error: #8b2020;
+            }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body { font-size: 8.5pt; line-height: 1.4; background: #fff; color: #1a1714; }
+            .tabs-nav, .btn-print, .btn-next-tab, .next-tab-wrap,
+            .btn-actions, .reinforcement, .speak-btn, .end-card,
+            .open-q-nav, #openQContainer, .q-dots,
+            .btn-primary, .btn-outline, .tf-btns, .mc-options,
+            #fillSentences, #wordBank, #wordBankR, #fillSentencesR,
+            #prepListWrap, #halvesContainer, .complete-list textarea { display: none !important; }
+            .tab-panel { display: block !important; padding-top: 0 !important; }
+            .print-answers { display: block !important; }
+            .lesson-content { padding: 0 !important; }
+            .tab-panel + .tab-panel { border-top: none; margin-top: 22pt; padding-top: 0; }
+            .exercise { margin-top: 0; margin-bottom: 0; padding-top: 0; }
+            .exercise-header { margin-bottom: 5px; gap: 8px; }
+            header { break-inside: avoid; }
+            .page-header { padding: 6px 0 7px; border-bottom: 1.5pt solid #1a1714; margin-bottom: 8px; }
+            .logo { font-size: 10pt; }
+            .lesson-badge { font-size: 7pt; padding: 2px 7px; }
+            .lesson-hero { padding: 0 0 8px; }
+            .lesson-tag { font-size: 6.5pt; margin-bottom: 3px; }
+            .lesson-title { font-size: 14pt; margin-bottom: 4px; line-height: 1.15; }
+            .lesson-desc { font-size: 7.5pt; color: #5a5248; display: block !important; }
+            .lesson-timestamp { padding: 5px 10px; margin-top: 5px; background: #f8f6f2 !important; border: 0.5pt solid #ccc !important; border-radius: 3px; display: inline-flex !important; }
+            .timestamp-value { font-size: 9pt; }
+            .exercise-number { width: 18px; height: 18px; font-size: 7pt; background: #7a2535 !important; color: #fff !important; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+            .exercise-title { font-size: 10.5pt; line-height: 1.2; }
+            .exercise-instruction { font-size: 7.5pt; margin-bottom: 7px; padding-left: 26px; color: #5a5248; line-height: 1.4; }
+            .card { border: 0.5pt solid #ccc8c0 !important; border-radius: 3px; background: #fff !important; }
+            .print-a-row { padding: 5px 0 !important; border-bottom: 0.4pt solid #ddd8d0 !important; break-inside: avoid; }
+            .print-a-q { font-size: 7.5pt !important; color: #5a5248 !important; margin-bottom: 3px !important; line-height: 1.4 !important; }
+            .print-a-num { font-size: 7pt !important; color: #7a2535 !important; font-weight: 700 !important; }
+            .print-a-answer { font-size: 8pt !important; color: #1a1714 !important; font-style: italic !important; line-height: 1.5 !important; }
+            .print-a-line { border-bottom: 0.5pt solid #ccc !important; height: 14px !important; margin-top: 2px !important; }
+            .vocab-grid { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; gap: 5px !important; }
+            .vocab-card { padding: 5px 8px !important; break-inside: avoid; }
+            .vocab-word { font-size: 8.5pt !important; }
+            .vocab-meta { margin-bottom: 2px !important; }
+            .vocab-transcription { font-size: 7pt !important; }
+            .vocab-pos { font-size: 6.5pt !important; }
+            .vocab-translation { font-size: 7pt !important; margin-bottom: 3px !important; padding-bottom: 3px !important; }
+            .vocab-example { font-size: 7pt !important; line-height: 1.3 !important; }
+            .match-container, .halves-container, .remember-match-container { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+            .match-column-title { font-size: 7pt !important; margin-bottom: 4px !important; }
+            .match-item { padding: 5px 9px !important; margin-bottom: 4px !important; font-size: 7.5pt !important; }
+            .match-label { width: 16px !important; height: 16px !important; font-size: 6.5pt !important; }
+            .prep-row { padding: 6px 0 !important; border-bottom: 0.4pt solid #ddd8d0 !important; font-size: 7.5pt !important; line-height: 1.6 !important; }
+            .prep-blank { border-bottom: 1pt solid #8a6820 !important; min-width: 50px !important; }
+            .prep-blank input { font-size: 7.5pt !important; width: 50px !important; color: transparent !important; }
+            .complete-list { border: none !important; }
+            .complete-row { padding: 6px 0 !important; border-bottom: 0.4pt solid #ddd8d0 !important; }
+            .complete-num { font-size: 7pt !important; margin-bottom: 2px !important; }
+            .complete-prompt { font-size: 7.5pt !important; margin-bottom: 4px !important; }
+            .tf-list { gap: 4px !important; }
+            .tf-item { padding: 5px 8px !important; break-inside: avoid; flex-direction: row !important; }
+            .tf-statement { font-size: 7.5pt !important; }
+            .mc-item { padding: 6px 8px !important; break-inside: avoid; }
+            .mc-num { font-size: 7pt !important; margin-bottom: 2px !important; }
+            .mc-question { font-size: 7.5pt !important; margin-bottom: 4px !important; }
+            .flip-grid { display: grid !important; grid-template-columns: repeat(5,1fr) !important; gap: 4px !important; margin-bottom: 8px !important; }
+            .flip-card { height: auto !important; perspective: none !important; }
+            .flip-card-inner { transform: none !important; position: static !important; }
+            .flip-front { position: static !important; transform: none !important; border-radius: 3px !important; padding: 4px 6px !important; border: 0.5pt solid #ccc !important; }
+            .flip-back { display: none !important; }
+            .flip-front-word { font-size: 7pt !important; }
+            .flip-front-ipa { font-size: 6pt !important; }
+            .flip-hint { display: none !important; }
+            .page-footer { padding: 6px 0 !important; font-size: 6.5pt !important; border-top: 0.5pt solid #ccc !important; margin-top: 10px !important; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="page-header">
+        <a href="#" class="logo">Maria Azbel <span>| English</span></a>
+        <div style="display:flex;align-items:center;gap:10px;">
+            <span class="lesson-badge">#lifelist_vocab</span>
+            <button class="btn-print" onclick="preparePrint()">🖨 Print</button>
+        </div>
+    </div>
+</header>
+
+<div class="lesson-hero">
+    <div class="lesson-tag">Vocabulary-Based Lesson · Part 11 of 12</div>
+    <h1 class="lesson-title">Life List — <em>Vocabulary 6</em></h1>
+    <p class="lesson-desc">Nine words and phrases from the final stretch — gratitude, second chances, and the things that stay with you.</p>
+    <div class="lesson-timestamp">
+        <span class="timestamp-value">01:43:13 – to the end</span>
+    </div>
+</div>
+
+<nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="vocab">0. Words</button>
+    <button class="tab-btn" data-tab="match">I. Match</button>
+    <button class="tab-btn" data-tab="openq">II. Questions</button>
+    <button class="tab-btn" data-tab="fill">III. Fill Blanks</button>
+    <button class="tab-btn" data-tab="prepositions">IV. Prepositions</button>
+    <button class="tab-btn" data-tab="halves">V. Match Halves</button>
+    <button class="tab-btn" data-tab="complete">VI. Complete</button>
+    <button class="tab-btn" data-tab="remember">VII. Do You Remember?</button>
+</nav>
+
+<main class="lesson-content">
+
+<!-- TAB 0: VOCABULARY -->
+<div class="tab-panel active" id="tab-vocab">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">0</div><h2 class="exercise-title">Vocabulary</h2></div>
+        <p class="exercise-instruction">Study the words. Click 🔊 to hear pronunciation.</p>
+        <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('match')">Next exercise →</button></div>
+</div>
+
+<!-- TAB I: MATCH -->
+<div class="tab-panel" id="tab-match">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">I</div><h2 class="exercise-title">Match the Definitions</h2></div>
+        <p class="exercise-instruction">Click a word on the left, then its definition on the right.</p>
+        <div class="match-container">
+            <div><div class="match-column-title">Vocabulary</div><div id="matchLeft"></div></div>
+            <div><div class="match-column-title">Definitions</div><div id="matchRight"></div></div>
+        </div>
+        <div class="btn-actions"><button class="btn btn-outline" onclick="resetMatch()">Reset</button></div>
+        <div class="reinforcement" id="match-reinforcement">✨ Perfect! All matched.</div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('openq')">Next exercise →</button></div>
+</div>
+
+<!-- TAB II: QUESTIONS -->
+<div class="tab-panel" id="tab-openq">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">II</div><h2 class="exercise-title">Answer the Questions</h2></div>
+        <p class="exercise-instruction">Answer in English. Use the active vocabulary whenever possible.</p>
+        <div id="openQContainer"></div>
+        <div class="print-answers" id="printQuestions" style="display:none;"></div>
+    </div>
+    <div class="next-tab-wrap" id="openq-next" style="display:none;"><button class="btn btn-next-tab" onclick="goToTab('fill')">Next exercise →</button></div>
+</div>
+
+<!-- TAB III: FILL IN THE BLANKS -->
+<div class="tab-panel" id="tab-fill">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">III</div><h2 class="exercise-title">Fill in the Blanks</h2></div>
+        <p class="exercise-instruction">Choose a word from the bank and click a blank to fill it.</p>
+        <div class="word-bank" id="wordBank"></div>
+        <div class="fill-sentences-wrap" id="fillSentences"></div>
+        <div class="print-answers" id="printFill" style="display:none;"></div>
+        <div class="btn-actions">
+            <button class="btn btn-primary" onclick="checkFill()">Check answers</button>
+            <button class="btn btn-outline" onclick="resetFill()">Reset</button>
+        </div>
+        <div class="reinforcement" id="fill-reinforcement"></div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('prepositions')">Next exercise →</button></div>
+</div>
+
+<!-- TAB IV: PREPOSITIONS -->
+<div class="tab-panel" id="tab-prepositions">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">IV</div><h2 class="exercise-title">Fill in the Prepositions</h2></div>
+        <p class="exercise-instruction">Type the correct preposition in each blank.</p>
+        <div class="card" style="overflow:hidden;">
+            <div class="prep-list" id="prepListWrap"></div>
+        </div>
+        <div class="print-answers" id="printPreps" style="display:none;"></div>
+        <div class="btn-actions">
+            <button class="btn btn-primary" onclick="checkPreps()">Check</button>
+            <button class="btn btn-outline" onclick="resetPreps()">Reset</button>
+        </div>
+        <div class="reinforcement" id="prep-reinforcement"></div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('halves')">Next exercise →</button></div>
+</div>
+
+<!-- TAB V: MATCH HALVES -->
+<div class="tab-panel" id="tab-halves">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">V</div><h2 class="exercise-title">Match the Halves</h2></div>
+        <p class="exercise-instruction">Click a sentence beginning on the left, then its correct ending on the right.</p>
+        <div class="halves-container">
+            <div><div class="match-column-title">Beginnings</div><div id="halvesLeft"></div></div>
+            <div><div class="match-column-title">Endings</div><div id="halvesRight"></div></div>
+        </div>
+        <div class="btn-actions"><button class="btn btn-outline" onclick="resetHalves()">Reset</button></div>
+        <div class="reinforcement" id="halves-reinforcement">✨ All sentences completed!</div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('complete')">Next exercise →</button></div>
+</div>
+
+<!-- TAB VI: COMPLETE -->
+<div class="tab-panel" id="tab-complete">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">VI</div><h2 class="exercise-title">Complete the Sentences</h2></div>
+        <p class="exercise-instruction">Finish each sentence with your own ideas. Use the active vocabulary.</p>
+        <div class="card complete-list" id="completeList"></div>
+        <div class="print-answers" id="printComplete" style="display:none;"></div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('remember')">Next exercise →</button></div>
+</div>
+
+<!-- TAB VII: DO YOU REMEMBER? -->
+<div class="tab-panel" id="tab-remember">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">VII</div><h2 class="exercise-title">Do You Remember?</h2></div>
+        <p class="exercise-instruction">Try this a few days after completing the other exercises.</p>
+
+        <!-- FLIP CARDS — Part 2 vocab -->
+        <p style="font-size:0.78rem;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">Part 2</p>
+        <p class="flip-hint">👆 Click a card to reveal the translation and example</p>
+        <div class="flip-grid" id="flipGridPart2"></div>
+
+        <!-- FLIP CARDS — Part 5 vocab -->
+        <p style="font-size:0.78rem;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;margin-top:28px;">Part 5</p>
+        <p class="flip-hint">👆 Click a card to reveal the translation and example</p>
+        <div class="flip-grid" id="flipGridPart5"></div>
+
+        <!-- Match definitions -->
+        <p style="font-family:var(--font-serif);font-size:1.2rem;font-weight:600;margin:36px 0 6px;">Match each definition to the right word</p>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Click a definition on the left, then the matching word on the right.</p>
+        <div class="remember-match-container">
+            <div><div class="match-column-title">Definitions</div><div id="rememberLeft"></div></div>
+            <div><div class="match-column-title">Vocabulary</div><div id="rememberRight"></div></div>
+        </div>
+        <div class="btn-actions"><button class="btn btn-outline" onclick="resetRemember()">Reset</button></div>
+        <div class="reinforcement" id="remember-reinforcement">🏆 Outstanding! Everything remembered.</div>
+
+        <!-- True / False -->
+        <p style="font-family:var(--font-serif);font-size:1.2rem;font-weight:600;margin:36px 0 6px;">Write T (True) or F (False)</p>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Tap your answer — feedback appears immediately.</p>
+        <div class="tf-list" id="tfList"></div>
+
+        <!-- Multiple Choice -->
+        <p style="font-family:var(--font-serif);font-size:1.2rem;font-weight:600;margin:36px 0 6px;">Choose the correct answer</p>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Select an option — it's checked right away.</p>
+        <div class="mc-list" id="mcList"></div>
+
+        <!-- Fill in: Part 2+5 revision -->
+        <p style="font-family:var(--font-serif);font-size:1.2rem;font-weight:600;margin:36px 0 6px;">Complete the sentences</p>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Choose from the bank below.</p>
+        <div class="word-bank" id="wordBankR"></div>
+        <div class="fill-sentences-wrap" id="fillSentencesR"></div>
+        <div class="print-answers" id="printFillR" style="display:none;"></div>
+        <div class="btn-actions">
+            <button class="btn btn-primary" onclick="checkFillR()">Check</button>
+            <button class="btn btn-outline" onclick="resetFillR()">Reset</button>
+        </div>
+        <div class="reinforcement" id="fill-r-reinforcement"></div>
+
+        <!-- Write sentences -->
+        <p style="font-family:var(--font-serif);font-size:1.2rem;font-weight:600;margin:36px 0 6px;">Write a sentence using each phrase correctly</p>
+        <div class="card complete-list" id="completeRemember"></div>
+        <div class="print-answers" id="printCompleteR" style="display:none;"></div>
+    </div>
+
+    <div class="end-card">
+        <div class="end-card-icon">🚀</div>
+        <div class="end-card-title">You're doing great! Keep going — learning new vocabulary means you're enhancing your fluency.</div>
+    </div>
+</div>
+
+</main>
+
+<footer class="page-footer">Maria Azbel | English © 2026 · Educational course inspired by <em>The Life List</em> (2025) · Not affiliated with Netflix. All rights reserved.</footer>
+
+<script>
+// ── TABS ──
+function goToTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector('[data-tab="' + name + '"]').classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => goToTab(btn.dataset.tab)));
+
+// ── VOICE: female American ──
+let femaleVoice = null, currentBtn = null, currentUtterance = null;
+function loadVoices() {
+    const voices = window.speechSynthesis.getVoices(); if (!voices.length) return;
+    const preferred = ['Samantha','Google US English','Microsoft Aria Online','Microsoft Aria','Microsoft Jenny Online','Karen','Moira','Tessa'];
+    for (const name of preferred) { const v = voices.find(v => v.name.includes(name)); if (v) { femaleVoice = v; return; } }
+    femaleVoice = voices.find(v => v.lang === 'en-US') || null;
+}
+window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices();
+function speak(text, btn) {
+    if (!femaleVoice) loadVoices();
+    if (currentUtterance) {
+        window.speechSynthesis.cancel();
+        if (currentBtn) { currentBtn.textContent = '🔊'; currentBtn.classList.remove('playing'); }
+        if (currentBtn === btn) { currentUtterance = null; currentBtn = null; return; }
+    }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.85; u.pitch = 1.05;
+    if (femaleVoice) u.voice = femaleVoice;
+    const done = () => { btn.textContent = '🔊'; btn.classList.remove('playing'); currentUtterance = null; currentBtn = null; };
+    u.onend = done; u.onerror = done;
+    btn.textContent = '🔉'; btn.classList.add('playing');
+    currentUtterance = u; currentBtn = btn;
+    window.speechSynthesis.speak(u);
+}
+
+// ── VOCABULARY ──
+const VOCAB = [
+    { word: "grateful",               ipa: "/ˈɡreɪtfəl/",             pos: "adjective",         ru: "благодарный",                ex: "I'm really <b>grateful</b> for your help with the project." },
+    { word: "to rap on the knuckles", ipa: "/ræp ɒn ðə ˈnʌklz/",     pos: "phrase",            ru: "отчитывать кого-то",         ex: "The teacher <b>rapped him on the knuckles</b> for being late." },
+    { word: "a bib",                  ipa: "/bɪb/",                   pos: "noun",              ru: "слюнявчик",                  ex: "The baby spilled food all over his <b>bib</b>." },
+    { word: "to be off your rocker",  ipa: "/ɒf jʊər ˈrɒkər/",       pos: "phrase · informal", ru: "сойти с ума, слететь с катушек", ex: "He must <b>be off his rocker</b> to invest all his money in that scheme." },
+    { word: "to elude",               ipa: "/ɪˈluːd/",                pos: "verb",              ru: "ускользать, избегать",       ex: "The solution to the puzzle <b>eluded</b> me for hours." },
+    { word: "a consolation prize",    ipa: "/ˌkɒnsəˈleɪʃən praɪz/",  pos: "noun phrase",       ru: "утешительный приз",          ex: "She didn't win, but she received <b>a consolation prize</b>." },
+    { word: "to haunt",               ipa: "/hɔːnt/",                 pos: "verb",              ru: "преследовать, мучить",       ex: "That mistake continues <b>to haunt</b> me." },
+    { word: "to make up",             ipa: "/meɪk ʌp/",               pos: "phrasal verb",      ru: "помириться; придумать",      ex: "They argued yesterday, but they <b>made up</b> this morning." },
+    { word: "a no-brainer",           ipa: "/ˈnoʊˌbreɪnər/",         pos: "noun · informal",   ru: "элементарное решение",       ex: "Choosing the cheaper option was <b>a no-brainer</b>." },
+];
+
+document.getElementById('vocabGrid').innerHTML = VOCAB.map(v => {
+    const speakText = v.word.replace(/'/g, "\\'").replace(/[^a-zA-Z\s\-]/g, ' ');
+    return '<div class="card vocab-card">' +
+        '<div class="vocab-top"><span class="vocab-word">' + v.word + '</span>' +
+        '<button class="speak-btn" onclick="speak(\'' + speakText + '\',this)">🔊</button></div>' +
+        '<div class="vocab-meta"><span class="vocab-transcription">' + v.ipa + '</span><span class="vocab-pos">' + v.pos + '</span></div>' +
+        '<div class="vocab-translation">' + v.ru + '</div>' +
+        '<div class="vocab-example">' + v.ex + '</div></div>';
+}).join('');
+
+// ── MATCH DEFINITIONS ──
+const MATCH_PAIRS = [
+    { word: "grateful",               id: 1, def: "Feeling thankful" },
+    { word: "to rap on the knuckles", id: 2, def: "To scold someone" },
+    { word: "a bib",                  id: 3, def: "Cloth to protect clothes while eating" },
+    { word: "to be off your rocker",  id: 4, def: "Crazy or foolish" },
+    { word: "to elude",               id: 5, def: "To escape or avoid" },
+    { word: "a consolation prize",    id: 6, def: "A prize for someone who didn't win" },
+    { word: "to haunt",               id: 7, def: "To disturb or trouble someone" },
+    { word: "to make up",             id: 8, def: "To reconcile after an argument" },
+    { word: "a no-brainer",           id: 9, def: "A very easy decision" },
+];
+const L_LABELS = "1 2 3 4 5 6 7 8 9".split(' ');
+const R_LABELS = "A B C D E F G H I".split(' ');
+function shuffle(arr) { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const shuffledR = shuffle([...MATCH_PAIRS]);
+let selLeft = null, matchCount = 0;
+document.getElementById('matchLeft').innerHTML  = MATCH_PAIRS.map((p,i) => '<div class="card match-item" data-id="' + p.id + '" data-side="L" onclick="doMatch(this,\'L\')"><div class="match-label">' + L_LABELS[i] + '</div><span class="match-text">' + p.word + '</span></div>').join('');
+document.getElementById('matchRight').innerHTML = shuffledR.map((p,i)  => '<div class="card match-item" data-id="' + p.id + '" data-side="R" onclick="doMatch(this,\'R\')"><div class="match-label">' + R_LABELS[i] + '</div><span class="match-text">' + p.def + '</span></div>').join('');
+function doMatch(el, side) {
+    if (el.classList.contains('correct')) return;
+    if (side === 'L') { document.querySelectorAll('[data-side="L"]').forEach(e => e.classList.remove('selected')); selLeft = el; el.classList.add('selected'); }
+    else {
+        if (!selLeft) return;
+        if (selLeft.dataset.id === el.dataset.id) {
+            [selLeft, el].forEach(e => { e.classList.remove('selected'); e.classList.add('correct'); e.style.pointerEvents = 'none'; });
+            selLeft = null; matchCount++;
+            if (matchCount === MATCH_PAIRS.length) document.getElementById('match-reinforcement').classList.add('visible');
+        } else {
+            el.classList.add('wrong'); selLeft.classList.add('wrong');
+            const l = selLeft;
+            setTimeout(() => { l.classList.remove('selected','wrong'); el.classList.remove('wrong'); selLeft = null; }, 900);
+        }
+    }
+}
+function resetMatch() {
+    document.querySelectorAll('.match-item').forEach(el => { el.classList.remove('selected','correct','wrong'); el.style.pointerEvents=''; });
+    selLeft = null; matchCount = 0; document.getElementById('match-reinforcement').classList.remove('visible');
+}
+
+// ── OPEN QUESTIONS ──
+const QUESTIONS = [
+    "Can you describe a time when you felt truly <strong>grateful</strong> for something unexpected?",
+    "Have you ever had a teacher or parent <strong>rap you on the knuckles</strong>? What happened?",
+    "Why do babies usually wear <strong>a bib</strong> when they eat?",
+    "What actions might mean that someone is <strong>off their rocker</strong>?",
+    "Can you think of a situation where something important seemed to <strong>elude</strong> you?",
+    "Have you ever received <strong>a consolation prize</strong>?",
+    "Is there a memory or feeling that continues to <strong>haunt</strong> you?",
+    "How do you usually <strong>make up</strong> after an argument with a friend?",
+    "Can you give an example of <strong>a no-brainer</strong> decision you made recently?",
+];
+const qAnswers = new Array(QUESTIONS.length).fill(''); let currentQ = 0;
+function renderQ(idx) {
+    const isLast = idx === QUESTIONS.length - 1;
+    const dots = QUESTIONS.map((_,i) => '<div class="q-dot' + (i<idx?' done':i===idx?' current':'') + '"></div>').join('');
+    document.getElementById('openQContainer').innerHTML =
+        '<div class="q-dots">' + dots + '</div>' +
+        '<div class="card open-q-item">' +
+            '<div class="open-q-num">Question ' + (idx+1) + ' of ' + QUESTIONS.length + '</div>' +
+            '<p class="open-q-text">' + QUESTIONS[idx] + '</p>' +
+            '<textarea class="open-q-textarea" id="qta" placeholder="Your answer...">' + qAnswers[idx] + '</textarea>' +
+            '<div class="open-q-nav">' +
+                (idx>0 ? '<button class="btn btn-outline" onclick="qSave(' + idx + ');renderQ(' + (idx-1) + ')">← Back</button>' : '') +
+                (!isLast
+                    ? '<button class="btn btn-primary" onclick="qSave(' + idx + ');renderQ(' + (idx+1) + ')">Next →</button><button class="btn btn-outline" onclick="renderQ(' + (idx+1) + ')">Skip</button>'
+                    : '<button class="btn btn-primary" onclick="qSave(' + idx + ');qFinish(true)">Finish ✓</button><button class="btn btn-outline" onclick="qFinish(false)">Skip & Finish</button>') +
+            '</div>' +
+        '</div>';
+    setTimeout(function(){ var ta=document.getElementById('qta'); if(ta) ta.focus(); }, 50);
+}
+function qSave(idx){ var ta=document.getElementById('qta'); if(ta) qAnswers[idx]=ta.value; }
+function qFinish(saved) {
+    if(saved) qSave(currentQ);
+    const has = qAnswers.some(a => a.trim().length > 0);
+    document.getElementById('openQContainer').innerHTML =
+        '<div class="card open-q-item" style="text-align:center;padding:32px 24px;">' +
+            '<div style="font-size:2rem;margin-bottom:12px;">' + (has?'🌟':'😴') + '</div>' +
+            '<p style="font-size:0.95rem;color:var(--text-muted);line-height:1.7;margin-bottom:20px;">' +
+                (has ? 'Wonderful! Using new words in your own sentences is the fastest path to fluency.' : "Not this time — the questions will be here when you're ready.") + '</p>' +
+            '<button class="btn btn-outline" onclick="qRevise()" style="margin:0 auto;">← Revise answers</button>' +
+        '</div>';
+    document.getElementById('openq-next').style.display = 'flex';
+}
+function qRevise(){ const l=qAnswers.reduce((x,a,i)=>a.trim()?i:x,0); currentQ=l; document.getElementById('openq-next').style.display='none'; renderQ(currentQ); }
+renderQ(0);
+
+// ── FILL IN THE BLANKS ──
+// One connected passage, 9 blanks (one per word)
+const FILL_ROWS = [
+    { text: "I'm so ___ for the little things — like finding the perfect parking spot.", answer: "grateful" },
+    { text: "My coach used to ___ for every mistake, but I think it made me stronger.", answer: "rap me on the knuckles" },
+    { text: "After eating that messy pasta, I wished I'd worn ___ .", answer: "a bib" },
+    { text: "You must ___ to think you can learn a language in a week.", answer: "be off your rocker" },
+    { text: "No matter how hard I tried, the perfect words seemed to ___ me.", answer: "elude" },
+    { text: "Second place felt like ___ , but I decided to be proud anyway.", answer: "a consolation prize" },
+    { text: "Old regrets have a way of coming back to ___ you at night.", answer: "haunt" },
+    { text: "We always ___ quickly — neither of us likes staying angry.", answer: "make up" },
+    { text: "Choosing to apologise first was ___ — it's always the right call.", answer: "a no-brainer" },
+];
+function shuffleArr(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const BANK_WORDS = shuffleArr(["grateful","rap me on the knuckles","a bib","be off your rocker","elude","a consolation prize","haunt","make up","a no-brainer"]);
+let selChip = null;
+function buildFill() {
+    document.getElementById('wordBank').innerHTML = BANK_WORDS.map(w => '<div class="word-chip" data-word="' + w + '" onclick="pickChip(this)">' + w + '</div>').join('');
+    document.getElementById('fillSentences').innerHTML = FILL_ROWS.map(function(r,i){
+        const parts = r.text.split('___');
+        return '<div class="fill-sentence-row"><span class="sent-num">' + (i+1) + '.</span><span>' + parts[0] + '</span><span class="fill-blank" data-answer="' + r.answer + '" onclick="clickBlank(this)"></span>' + (parts[1] ? '<span>' + parts[1] + '</span>' : '') + '</div>';
+    }).join('');
+}
+buildFill();
+function pickChip(chip) {
+    if (chip.classList.contains('used')) return;
+    if (selChip) selChip.classList.remove('selected-chip');
+    if (selChip === chip) { selChip = null; return; }
+    selChip = chip; chip.classList.add('selected-chip');
+}
+function clickBlank(blank) {
+    if (blank.classList.contains('correct-blank')) return;
+    if (blank.dataset.current) {
+        const w = blank.dataset.current; blank.textContent=''; blank.classList.remove('filled','wrong-blank'); delete blank.dataset.current;
+        document.querySelectorAll('.word-chip').forEach(c=>{ if(c.dataset.word===w) c.classList.remove('used'); });
+    } else if (selChip) {
+        blank.textContent = selChip.dataset.word; blank.classList.add('filled'); blank.dataset.current = selChip.dataset.word;
+        selChip.classList.add('used'); selChip.classList.remove('selected-chip'); selChip = null;
+    }
+}
+function normStr(s){ return s.trim().toLowerCase().replace(/\s+/g,' '); }
+function checkFill() {
+    let ok=0, filled=0;
+    document.querySelectorAll('#fillSentences .fill-blank').forEach(b => {
+        if (!b.dataset.current) return; filled++;
+        b.classList.remove('correct-blank','wrong-blank');
+        if (normStr(b.dataset.current) === normStr(b.dataset.answer)) { b.classList.add('correct-blank'); ok++; }
+        else b.classList.add('wrong-blank');
+    });
+    if (!filled) return;
+    const el = document.getElementById('fill-reinforcement'); el.className = 'reinforcement';
+    if (ok === FILL_ROWS.length) { el.textContent = '🏆 All blanks filled correctly!'; }
+    else if (ok/FILL_ROWS.length >= 0.7) { el.textContent = '✨ ' + ok + ' of ' + filled + ' correct — great job!'; }
+    else { el.textContent = '💪 ' + ok + ' of ' + filled + ' — review the red ones.'; el.classList.add('lazy'); }
+    el.classList.add('visible');
+}
+function resetFill() {
+    document.querySelectorAll('#fillSentences .fill-blank').forEach(b=>{ b.textContent=''; b.classList.remove('filled','correct-blank','wrong-blank'); delete b.dataset.current; });
+    document.querySelectorAll('#wordBank .word-chip').forEach(c=>c.classList.remove('used','selected-chip'));
+    selChip=null; document.getElementById('fill-reinforcement').className='reinforcement';
+}
+
+// ── PREPOSITIONS ──
+const PREPS = [
+    { text: "I'm really grateful ___ all the support from my friends.",          answers: ["for"] },
+    { text: "The teacher rapped him ___ the knuckles for talking in class.",     answers: ["on"] },
+    { text: "You're ___ your rocker if you think that's a good idea!",           answers: ["off"] },
+    { text: "That mistake will haunt ___ her for years.",                        answers: [""] },
+    { text: "After the argument, they decided to make ___.",                     answers: ["up"] },
+    { text: "She has never stepped foot ___ New York City before.",              answers: ["in"] },
+    { text: "He tried to hit ___ her at the bar, but she wasn't interested.",    answers: ["on"] },
+    { text: "He refused to settle ___ something less than he deserved.",         answers: ["for"] },
+    { text: "She was full ___ life the entire day.",                           answers: ["of"] },
+    { text: "The solution seemed to elude ___ everyone on the team.",            answers: [""] },
+];
+document.getElementById('prepListWrap').innerHTML = PREPS.map(function(p,i){
+    const parts = p.text.split('___');
+    let inner = '<span class="prep-num">' + (i+1) + '.</span>';
+    parts.forEach(function(part, j) {
+        inner += '<span>' + part + '</span>';
+        if (j < parts.length - 1) inner += '<span class="prep-blank" data-row="' + i + '" data-slot="' + j + '"><input type="text" placeholder="?" data-row="' + i + '" data-slot="' + j + '" /></span>';
+    });
+    return '<div class="prep-row">' + inner + '</div>';
+}).join('');
+function checkPreps() {
+    let ok=0, total=0;
+    PREPS.forEach(function(p,i) {
+        document.querySelectorAll('input[data-row="' + i + '"]').forEach(function(inp,j) {
+            const val=inp.value.trim().toLowerCase(); if(!val) return; total++;
+            const wrap=inp.closest('.prep-blank'); wrap.classList.remove('correct-p','wrong-p');
+            const expected=(p.answers[j]||'').toLowerCase();
+            if (expected === '') {
+                if (val==='-'||val==='—'||val==='none'||val==='x'||val==='no') { wrap.classList.add('correct-p'); ok++; }
+                else wrap.classList.add('wrong-p');
+            } else {
+                if (val===expected) { wrap.classList.add('correct-p'); ok++; }
+                else wrap.classList.add('wrong-p');
+            }
+        });
+    });
+    if (!total) return;
+    const el=document.getElementById('prep-reinforcement'); el.className='reinforcement';
+    if(ok===total){el.textContent='🏆 All prepositions correct!';}
+    else if(ok/total>=0.7){el.textContent='✨ '+ok+' of '+total+' correct — well done!';}
+    else{el.textContent='💪 '+ok+' of '+total+' — review the incorrect ones.';el.classList.add('lazy');}
+    el.classList.add('visible');
+}
+function resetPreps() {
+    document.querySelectorAll('.prep-blank input').forEach(i=>{i.value='';});
+    document.querySelectorAll('.prep-blank').forEach(b=>b.classList.remove('correct-p','wrong-p'));
+    document.getElementById('prep-reinforcement').className='reinforcement';
+}
+
+// ── MATCH HALVES ──
+const HALVES = [
+    { left: "The memory of that embarrassing moment…",        id: 1, right: "…continued to haunt him for years." },
+    { left: "The baby wore…",                                 id: 2, right: "…a cute little bib to catch all the spilled food." },
+    { left: "Choosing the shorter line at the supermarket…",  id: 3, right: "…was a no-brainer." },
+    { left: "Even though she didn't win the race,…",          id: 4, right: "…she got a medal as a consolation prize." },
+    { left: "They had a fight yesterday,…",                   id: 5, right: "…but they decided to make up and be friends again." },
+    { left: "You must be off your rocker…",                   id: 6, right: "…if you think climbing that cliff without gear is safe!" },
+    { left: "I'm really grateful for all the support…",      id: 7, right: "…my friends gave me during the move." },
+    { left: "The teacher rapped him on the knuckles…",        id: 8, right: "…for being late to class." },
+    { left: "The thief managed to elude…",                    id: 9, right: "…the police for several days." },
+];
+const HL = "1 2 3 4 5 6 7 8 9".split(' ');
+const HR = "A B C D E F G H I".split(' ');
+const shuffledHR = shuffle([...HALVES]);
+let hSelLeft = null, halvesCount = 0;
+document.getElementById('halvesLeft').innerHTML  = HALVES.map((p,i) => '<div class="card match-item" data-id="' + p.id + '" data-side="HL" onclick="doHalves(this,\'HL\')"><div class="match-label">' + HL[i] + '</div><span class="match-text">' + p.left + '</span></div>').join('');
+document.getElementById('halvesRight').innerHTML = shuffledHR.map((p,i) => '<div class="card match-item" data-id="' + p.id + '" data-side="HR" onclick="doHalves(this,\'HR\')"><div class="match-label">' + HR[i] + '</div><span class="match-text">' + p.right + '</span></div>').join('');
+function doHalves(el, side) {
+    if (el.classList.contains('correct')) return;
+    if (side === 'HL') { document.querySelectorAll('[data-side="HL"]').forEach(e => e.classList.remove('selected')); hSelLeft = el; el.classList.add('selected'); }
+    else {
+        if (!hSelLeft) return;
+        if (hSelLeft.dataset.id === el.dataset.id) {
+            [hSelLeft, el].forEach(e => { e.classList.remove('selected'); e.classList.add('correct'); e.style.pointerEvents = 'none'; });
+            hSelLeft = null; halvesCount++;
+            if (halvesCount === HALVES.length) document.getElementById('halves-reinforcement').classList.add('visible');
+        } else {
+            el.classList.add('wrong'); hSelLeft.classList.add('wrong');
+            const l = hSelLeft;
+            setTimeout(() => { l.classList.remove('selected','wrong'); el.classList.remove('wrong'); hSelLeft = null; }, 900);
+        }
+    }
+}
+function resetHalves() {
+    document.querySelectorAll('[data-side="HL"],[data-side="HR"]').forEach(el => { el.classList.remove('selected','correct','wrong'); el.style.pointerEvents = ''; });
+    hSelLeft = null; halvesCount = 0; document.getElementById('halves-reinforcement').classList.remove('visible');
+}
+
+// ── COMPLETE SENTENCES ──
+const COMPLETE = [
+    { prompt: "I'm <b>grateful</b> for…" },
+    { prompt: "The coach <b>rapped the player on the knuckles</b> for…" },
+    { prompt: "Don't forget to put <b>a bib</b>…" },
+    { prompt: "He must <b>be off his rocker</b> to…" },
+    { prompt: "Success seemed to <b>elude</b> me until…" },
+    { prompt: "Although I didn't win, I was happy with <b>the consolation prize</b> because…" },
+    { prompt: "The memory of … seemed to <b>haunt</b> anyone who entered." },
+    { prompt: "After the argument, we called each other and decided to <b>make up</b>." },
+    { prompt: "Choosing to … was <b>a no-brainer</b>." },
+];
+document.getElementById('completeList').innerHTML = COMPLETE.map((c,i) =>
+    '<div class="complete-row"><div class="complete-num">Sentence ' + (i+1) + '</div><div class="complete-prompt">' + c.prompt + '</div><textarea class="open-q-textarea sm" id="ct' + i + '" placeholder="Complete the sentence…"></textarea></div>'
+).join('');
+
+// ── DO YOU REMEMBER — FLIP CARDS ──
+const VOCAB_PART2 = [
+    { word: "it's gross",           ipa: "/ɡroʊs/",             ru: "это отвратительно",          ex: "That expired milk smells — <b>it's gross</b>!" },
+    { word: "to step foot",         ipa: "/stɛp fʊt/",          ru: "ступить ногой / войти",       ex: "She had never <b>stepped foot</b> in Paris before." },
+    { word: "vaguely",              ipa: "/ˈveɪɡli/",           ru: "смутно, расплывчато",         ex: "I <b>vaguely</b> remember meeting him at the party." },
+    { word: "in full flight",       ipa: "/ɪn fʊl flaɪt/",     ru: "на полной скорости / в разгаре", ex: "The party was <b>in full flight</b> when we arrived." },
+    { word: "to hit on someone",    ipa: "/hɪt ɒn/",            ru: "клеиться к кому-то",          ex: "He tried to <b>hit on</b> her, but she wasn't interested." },
+    { word: "train wreck",          ipa: "/treɪn rɛk/",         ru: "катастрофа, полный провал",   ex: "That meeting was a total <b>train wreck</b>." },
+    { word: "setback",              ipa: "/ˈsɛtbæk/",           ru: "неудача, препятствие",        ex: "Losing the contract was a major <b>setback</b>." },
+    { word: "to settle for sth",    ipa: "/ˈsɛtəl fər/",       ru: "соглашаться на меньшее",      ex: "Don't <b>settle for</b> a job you hate." },
+    { word: "to click",             ipa: "/klɪk/",              ru: "сложиться, поладить",           ex: "We <b>clicked</b> immediately — like old friends." },
+    { word: "scratch",              ipa: "/skrætʃ/",            ru: "деньги (сленг) / с нуля",     ex: "She built the company from <b>scratch</b>." },
+    { word: "tangible",             ipa: "/ˈtændʒɪbəl/",       ru: "ощутимый, реальный",          ex: "There was a <b>tangible</b> sense of excitement in the room." },
+];
+const VOCAB_PART5 = [
+    { word: "to take a breath",        ipa: "/ə brɛθ/",              ru: "сделать паузу / вздохнуть",  ex: "Just <b>take a breath</b> and try again." },
+    { word: "a gig",                   ipa: "/ɡɪɡ/",                 ru: "концерт / подработка",       ex: "She played her first <b>gig</b> at the local bar." },
+    { word: "a man's man",             ipa: "/ə mænz mæn/",          ru: "настоящий мужик",            ex: "He's <b>a man's man</b> — loves fishing, BBQ, and cars." },
+    { word: "to be full of life",      ipa: "/fʊl əv laɪf/",        ru: "искриться жизнью",           ex: "Even at 80, she was still <b>full of life</b>." },
+    { word: "to dazzle somebody",      ipa: "/ˈdæzəl/",              ru: "поражать, ослеплять",        ex: "Her performance <b>dazzled</b> the entire audience." },
+    { word: "validation",              ipa: "/ˌvælɪˈdeɪʃən/",       ru: "признание, одобрение",       ex: "She needed no <b>validation</b> from anyone." },
+    { word: "to hold something back",  ipa: "/hoʊld bæk/",           ru: "сдерживать, скрывать",       ex: "He was <b>holding back</b> tears during the speech." },
+    { word: "a bond",                  ipa: "/bɑːnd/",               ru: "связь, узы",                 ex: "There was a strong <b>bond</b> between the two sisters." },
+    { word: "to unwind",               ipa: "/ʌnˈwaɪnd/",            ru: "расслабляться",              ex: "I like to <b>unwind</b> with a good book after work." },
+    { word: "a stash",                 ipa: "/stæʃ/",                ru: "тайный запас",               ex: "She had a secret <b>stash</b> of chocolate in her desk." },
+    { word: "shenanigans",             ipa: "/ʃəˈnænɪɡənz/",        ru: "проделки, баловство",        ex: "Enough <b>shenanigans</b> — let's get back to work." },
+    { word: "to be elaborate",         ipa: "/tə bi ɪˈlæbərət/",    ru: "быть сложным, замысловатым", ex: "The decorations were incredibly <b>elaborate</b>." },
+];
+
+function buildFlipGrid(containerId, vocab) {
+    document.getElementById(containerId).innerHTML = vocab.map(v =>
+        '<div class="flip-card" onclick="this.classList.toggle(\'flipped\')">' +
+            '<div class="flip-card-inner">' +
+                '<div class="flip-front">' +
+                    '<div class="flip-front-word">' + v.word + '</div>' +
+                    '<div class="flip-front-ipa">' + v.ipa + '</div>' +
+                '</div>' +
+                '<div class="flip-back">' +
+                    '<div class="flip-back-ru">' + v.ru + '</div>' +
+                    '<div class="flip-back-ex">' + v.ex + '</div>' +
+                '</div>' +
+            '</div>' +
+        '</div>'
+    ).join('');
+}
+buildFlipGrid('flipGridPart2', VOCAB_PART2);
+buildFlipGrid('flipGridPart5', VOCAB_PART5);
+
+// ── DO YOU REMEMBER — MATCH DEFINITIONS ──
+const REMEMBER_PAIRS = [
+    { def: "A dream or long-term ambition",                      id: 1,  word: "aspirations" },
+    { def: "A short-term musical performance or job",            id: 2,  word: "a gig" },
+    { def: "A connection or relationship between people",        id: 3,  word: "a bond" },
+    { def: "A secret supply of something",                       id: 4,  word: "a stash" },
+    { def: "To relax and release stress",                        id: 5,  word: "to unwind" },
+    { def: "To impress or amaze someone",                        id: 6,  word: "to dazzle somebody" },
+    { def: "To stop yourself from expressing feelings",          id: 7,  word: "to hold something back" },
+    { def: "A feeling of being recognized or approved",          id: 8,  word: "validation" },
+    { def: "Mischievous or playful behaviour",                   id: 9,  word: "shenanigans" },
+    { def: "Complicated and highly detailed",                    id: 10, word: "to be elaborate" },
+];
+const RL_LABELS = "1 2 3 4 5 6 7 8 9 10".split(' ');
+const RR_LABELS = "A B C D E F G H I J".split(' ');
+const shuffledRR = shuffle([...REMEMBER_PAIRS]);
+let rSelLeft=null, rMatchCount=0;
+const shuffledRL = shuffle([...REMEMBER_PAIRS]);
+document.getElementById('rememberLeft').innerHTML  = shuffledRL.map((p,i) => '<div class="card match-item" data-id="' + p.id + '" data-side="RL" onclick="doRemember(this,\'RL\')"><div class="match-label">' + RL_LABELS[i] + '</div><span class="match-text">' + p.def + '</span></div>').join('');
+document.getElementById('rememberRight').innerHTML = shuffledRR.map((p,i)     => '<div class="card match-item" data-id="' + p.id + '" data-side="RR" onclick="doRemember(this,\'RR\')"><div class="match-label">' + RR_LABELS[i] + '</div><span class="match-text">' + p.word + '</span></div>').join('');
+function doRemember(el, side) {
+    if (el.classList.contains('correct')) return;
+    if (side==='RL') { document.querySelectorAll('[data-side="RL"]').forEach(e=>e.classList.remove('selected')); rSelLeft=el; el.classList.add('selected'); }
+    else {
+        if (!rSelLeft) return;
+        if (rSelLeft.dataset.id===el.dataset.id) {
+            [rSelLeft,el].forEach(e=>{e.classList.remove('selected');e.classList.add('correct');e.style.pointerEvents='none';});
+            rSelLeft=null; rMatchCount++;
+            if(rMatchCount===REMEMBER_PAIRS.length) document.getElementById('remember-reinforcement').classList.add('visible');
+        } else {
+            el.classList.add('wrong'); rSelLeft.classList.add('wrong');
+            const l=rSelLeft; setTimeout(()=>{l.classList.remove('selected','wrong');el.classList.remove('wrong');rSelLeft=null;},900);
+        }
+    }
+}
+function resetRemember() {
+    document.querySelectorAll('[data-side="RL"],[data-side="RR"]').forEach(el=>{el.classList.remove('selected','correct','wrong');el.style.pointerEvents='';});
+    rSelLeft=null; rMatchCount=0; document.getElementById('remember-reinforcement').classList.remove('visible');
+}
+
+// ── TRUE / FALSE — instant feedback ──
+const TF_ITEMS = [
+    { statement: "<b>Shenanigans</b> refers to mischievous or playful activities.",   correct: "T" },
+    { statement: "<b>To step foot</b> somewhere means to physically enter a place.",  correct: "T" },
+    { statement: "<b>A setback</b> is an unexpected problem or delay.",               correct: "T" },
+    { statement: "<b>To hit on someone</b> is to physically attack them.",            correct: "F" },
+    { statement: "<b>Vaguely</b> means clearly and in great detail.",                 correct: "F" },
+    { statement: "<b>Tangible</b> means something you can touch or feel.",            correct: "T" },
+    { statement: "<b>To click</b> with someone means to get along well immediately.", correct: "T" },
+];
+document.getElementById('tfList').innerHTML = TF_ITEMS.map((t,i) =>
+    '<div class="card tf-item" id="tf' + i + '">' +
+        '<p class="tf-statement">' + t.statement + '</p>' +
+        '<div class="tf-btns">' +
+            '<button class="tf-btn" onclick="chooseTF(' + i + ',\'T\',this)">T</button>' +
+            '<button class="tf-btn" onclick="chooseTF(' + i + ',\'F\',this)">F</button>' +
+        '</div>' +
+    '</div>'
+).join('');
+function chooseTF(i, val, btn) {
+    const itemBtns = document.querySelectorAll('#tf' + i + ' .tf-btn');
+    itemBtns.forEach(b => b.classList.remove('correct-tf','wrong-tf'));
+    itemBtns.forEach(b => b.disabled = true);
+    const correct = TF_ITEMS[i].correct;
+    if (val === correct) { btn.classList.add('correct-tf'); }
+    else {
+        btn.classList.add('wrong-tf');
+        itemBtns.forEach(b => { if (b.textContent.trim() === correct) b.classList.add('correct-tf'); });
+    }
+}
+
+// ── MULTIPLE CHOICE — instant feedback ──
+const MC_ITEMS = [
+    { q: "If something is <b>'in full flight'</b>, it is:", opts: ["Taking off in an airplane","Happening at its peak or most active point","Moving slowly and cautiously"], correct: 1 },
+    { q: "Something <b>'tangible'</b> is:", opts: ["Able to be touched or felt","Impossible to touch","Very confusing"], correct: 0 },
+    { q: "<b>'To click'</b> with someone means:", opts: ["To break something","To get along well immediately","To make a noise"], correct: 1 },
+    { q: "A <b>'train wreck'</b> usually refers to:", opts: ["A serious accident on the tracks","A toy train set","A chaotic or disastrous situation"], correct: 2 },
+    { q: "If something is <b>'elaborate'</b>, it is:", opts: ["Simple and easy","Complicated or detailed","Cheaply made"], correct: 1 },
+];
+document.getElementById('mcList').innerHTML = MC_ITEMS.map((m,i) =>
+    '<div class="card mc-item" id="mc' + i + '">' +
+        '<div class="mc-num">Question ' + (i+1) + '</div>' +
+        '<p class="mc-question">' + m.q + '</p>' +
+        '<div class="mc-options">' +
+            m.opts.map((o,j) => '<button class="mc-opt-btn" onclick="chooseMC(' + i + ',' + j + ',this)">' + String.fromCharCode(97+j) + ') ' + o + '</button>').join('') +
+        '</div>' +
+    '</div>'
+).join('');
+function chooseMC(i, j, btn) {
+    const btns = document.querySelectorAll('#mc' + i + ' .mc-opt-btn');
+    if (btns[0].disabled) return;
+    btns.forEach(b => b.disabled = true);
+    if (j === MC_ITEMS[i].correct) { btn.classList.add('correct-mc'); }
+    else { btn.classList.add('wrong-mc'); btns[MC_ITEMS[i].correct].classList.add('correct-mc'); }
+}
+
+// ── DO YOU REMEMBER — FILL IN (Part 2+5) ──
+const FILL_R_ROWS = [
+    { text: "After a long week at work, I just want to ___ on the couch and watch TV.", answer: "unwind" },
+    { text: "She wore a sparkling dress that seemed to ___ everyone at the party.", answer: "dazzle somebody" },
+    { text: "He has a small ___ of candy hidden in his desk drawer.", answer: "a stash" },
+    { text: "After their argument, it took some time for them to ___.", answer: "make up" },
+    { text: "The comedian's jokes were full of playful ___ that had the audience laughing.", answer: "shenanigans" },
+    { text: "I only got a minor ___ in my project, but I learned from it.", answer: "setback" },
+    { text: "I never ___ a job I hate — I'd rather start from ___.", answer: "settle for" },
+    { text: "I've never felt such a strong ___ with someone as I do with my best friend.", answer: "a bond" },
+    { text: "Sometimes it's okay to just ___ and relax.", answer: "take a breath" },
+    { text: "The new student spoke ___ during the group discussion.", answer: "vaguely" },
+];
+const FILL_R_WORDS = shuffleArr(["unwind","dazzle somebody","a stash","make up","shenanigans","setback","settle for","a bond","take a breath","vaguely"]);
+let selChipR = null;
+document.getElementById('wordBankR').innerHTML = FILL_R_WORDS.map(w => '<div class="word-chip" data-word="' + w + '" onclick="pickChipR(this)">' + w + '</div>').join('');
+document.getElementById('fillSentencesR').innerHTML = FILL_R_ROWS.map(function(r,i){
+    const parts = r.text.split('___');
+    let inner = '<span class="sent-num">' + (i+1) + '.</span>';
+    parts.forEach(function(part,j){
+        inner += '<span>' + part + '</span>';
+        if(j < parts.length-1) inner += '<span class="fill-blank" data-answer="' + (j===0 ? r.answer : 'scratch') + '" data-r="1" onclick="clickBlankR(this)"></span>';
+    });
+    return '<div class="fill-sentence-row">' + inner + '</div>';
+}).join('');
+function pickChipR(chip) {
+    if (chip.classList.contains('used')) return;
+    if (selChipR) selChipR.classList.remove('selected-chip');
+    if (selChipR === chip) { selChipR = null; return; }
+    selChipR = chip; chip.classList.add('selected-chip');
+}
+function clickBlankR(blank) {
+    if (blank.classList.contains('correct-blank')) return;
+    if (blank.dataset.current) {
+        const w = blank.dataset.current; blank.textContent=''; blank.classList.remove('filled','wrong-blank'); delete blank.dataset.current;
+        document.querySelectorAll('#wordBankR .word-chip').forEach(c=>{ if(c.dataset.word===w) c.classList.remove('used'); });
+    } else if (selChipR) {
+        blank.textContent = selChipR.dataset.word; blank.classList.add('filled'); blank.dataset.current = selChipR.dataset.word;
+        selChipR.classList.add('used'); selChipR.classList.remove('selected-chip'); selChipR = null;
+    }
+}
+function checkFillR() {
+    let ok=0, filled=0;
+    document.querySelectorAll('[data-r="1"]').forEach(b => {
+        if (!b.dataset.current) return; filled++;
+        b.classList.remove('correct-blank','wrong-blank');
+        if (normStr(b.dataset.current) === normStr(b.dataset.answer)) { b.classList.add('correct-blank'); ok++; }
+        else b.classList.add('wrong-blank');
+    });
+    if (!filled) return;
+    const el = document.getElementById('fill-r-reinforcement'); el.className = 'reinforcement';
+    if (ok === filled) { el.textContent = '🏆 All correct!'; }
+    else if (ok/filled >= 0.7) { el.textContent = '✨ ' + ok + ' of ' + filled + ' correct!'; }
+    else { el.textContent = '💪 ' + ok + ' of ' + filled + ' — review the red ones.'; el.classList.add('lazy'); }
+    el.classList.add('visible');
+}
+function resetFillR() {
+    document.querySelectorAll('[data-r="1"]').forEach(b=>{ b.textContent=''; b.classList.remove('filled','correct-blank','wrong-blank'); delete b.dataset.current; });
+    document.querySelectorAll('#wordBankR .word-chip').forEach(c=>c.classList.remove('used','selected-chip'));
+    selChipR=null; document.getElementById('fill-r-reinforcement').className='reinforcement';
+}
+
+// ── WRITE SENTENCES ──
+const COMPLETE_R = [
+    { prompt: "<em>it's gross</em>" },
+    { prompt: "<em>to settle for something</em>" },
+    { prompt: "<em>scratch</em>" },
+    { prompt: "<em>a no-brainer</em>" },
+];
+document.getElementById('completeRemember').innerHTML = COMPLETE_R.map((c,i) =>
+    '<div class="complete-row"><div class="complete-num">Phrase ' + (i+1) + '</div><div class="complete-prompt">' + c.prompt + '</div><textarea class="open-q-textarea sm" id="cr' + i + '" placeholder="Write your sentence…"></textarea></div>'
+).join('');
+
+// ══════════════════════════════════════
+// PREPARE PRINT
+// ══════════════════════════════════════
+function preparePrint() {
+    const liveQta = document.getElementById('qta');
+    if (liveQta) qAnswers[currentQ] = liveQta.value;
+
+    // Questions
+    document.getElementById('printQuestions').innerHTML = QUESTIONS.map((q,i) => {
+        const ans = qAnswers[i] ? qAnswers[i].trim() : '';
+        return '<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">' + (i+1) + '.</span>' + q + '</div>' +
+            (ans ? '<div class="print-a-answer">' + ans + '</div>' : '<div class="print-a-line"></div><div class="print-a-line"></div>') + '</div>';
+    }).join('');
+
+    // Fill blanks
+    document.getElementById('printFill').innerHTML = FILL_ROWS.map((r,i) => {
+        const blank = document.querySelectorAll('#fillSentences .fill-blank')[i];
+        const ans = blank ? (blank.dataset.current || '') : '';
+        const isOk = blank && blank.classList.contains('correct-blank');
+        const isErr = blank && blank.classList.contains('wrong-blank');
+        const color = isOk ? '#2e6e42' : isErr ? '#8b2020' : 'inherit';
+        const mark = isOk ? ' ✓' : isErr ? ' ✗' : '';
+        return '<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">' + (i+1) + '.</span>' +
+            r.text.replace('___', ans ? '<u style="color:' + color + '">' + ans + mark + '</u>' : '<u style="color:#aaa">________</u>') + '</div></div>';
+    }).join('');
+
+    // Prepositions
+    document.getElementById('printPreps').innerHTML = PREPS.map((p,i) => {
+        const inputs = document.querySelectorAll('input[data-row="' + i + '"]');
+        let sentence = p.text;
+        inputs.forEach(inp => {
+            const val = inp.value.trim();
+            const wrap = inp.closest('.prep-blank');
+            const isOk = wrap && wrap.classList.contains('correct-p');
+            const isErr = wrap && wrap.classList.contains('wrong-p');
+            const color = isOk ? '#2e6e42' : isErr ? '#8b2020' : 'inherit';
+            sentence = sentence.replace('___', val ? '<u style="color:' + color + '">' + val + '</u>' : '<u style="color:#aaa">____</u>');
+        });
+        return '<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">' + (i+1) + '.</span>' + sentence + '</div></div>';
+    }).join('');
+
+    // Complete
+    document.getElementById('printComplete').innerHTML = COMPLETE.map((c,i) => {
+        const ta = document.getElementById('ct' + i);
+        const ans = ta ? ta.value.trim() : '';
+        return '<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">' + (i+1) + '.</span>' + c.prompt + '</div>' +
+            (ans ? '<div class="print-a-answer">' + ans + '</div>' : '<div class="print-a-line"></div>') + '</div>';
+    }).join('');
+
+    // Fill R
+    document.getElementById('printFillR').innerHTML = FILL_R_ROWS.map((r,i) => {
+        const blank = document.querySelectorAll('[data-r="1"]')[i];
+        const ans = blank ? (blank.dataset.current || '') : '';
+        const isOk = blank && blank.classList.contains('correct-blank');
+        const isErr = blank && blank.classList.contains('wrong-blank');
+        const color = isOk ? '#2e6e42' : isErr ? '#8b2020' : 'inherit';
+        const mark = isOk ? ' ✓' : isErr ? ' ✗' : '';
+        return '<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">' + (i+1) + '.</span>' +
+            r.text.replace('___', ans ? '<u style="color:' + color + '">' + ans + mark + '</u>' : '<u style="color:#aaa">________</u>').replace('___','<u style="color:#aaa">________</u>') + '</div></div>';
+    }).join('');
+
+    // Write sentences R
+    document.getElementById('printCompleteR').innerHTML = COMPLETE_R.map((c,i) => {
+        const ta = document.getElementById('cr' + i);
+        const ans = ta ? ta.value.trim() : '';
+        return '<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">' + (i+1) + '.</span>' + c.prompt + '</div>' +
+            (ans ? '<div class="print-a-answer">' + ans + '</div>' : '<div class="print-a-line"></div>') + '</div>';
+    }).join('');
+
+    window.print();
+}
+</script>
+</body>
+</html>
